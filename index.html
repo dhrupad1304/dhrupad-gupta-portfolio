@@ -1,0 +1,1656 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="Dhrupad Gupta — Software Engineer. Explore selected projects and technical skills.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%237255e8'/%3E%3Ctext x='20' y='26' text-anchor='middle' font-family='system-ui' font-weight='700' font-size='17' fill='white'%3EDG%3C/text%3E%3C/svg%3E">
+  <title>Dhrupad Gupta | Developer Portfolio</title>
+  <script>
+    // Set the saved theme before the page paints.
+    (() => {
+      const systemTheme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      let theme = systemTheme;
+      try {
+        const saved = localStorage.getItem('profile-theme');
+        if (saved === 'light' || saved === 'dark') theme = saved;
+      } catch {}
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0c14;
+      --surface: #141621;
+      --surface-raised: #1b1d2c;
+      --glass: #171927cf;
+      --text: #f2f1fa;
+      --muted: #a8a9bf;
+      --line: #ffffff16;
+      --line-strong: #ffffff29;
+      --accent: #a99aff;
+      --accent-solid: #7255e8;
+      --accent-hover: #6245d8;
+      --blue: #7eacff;
+      --green: #66dfb0;
+      --hero: linear-gradient(125deg, #1d1a32 0%, #17182a 55%, #171d36 100%);
+      --shadow: 0 18px 50px #0003;
+      --radius: 24px;
+    }
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f3f2fa;
+      --surface: #ffffff;
+      --surface-raised: #f1effa;
+      --glass: #ffffffe0;
+      --text: #222038;
+      --muted: #5c5c73;
+      --line: #28204a16;
+      --line-strong: #28204a30;
+      --accent: #5840bc;
+      --accent-solid: #6545d4;
+      --accent-hover: #5234bd;
+      --blue: #315fb6;
+      --green: #087950;
+      --hero: linear-gradient(125deg, #e9e2ff 0%, #f5f1ff 55%, #e1eaff 100%);
+      --shadow: 0 18px 50px #3d286414;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+    body {
+      margin: 0;
+      min-width: 280px;
+      min-height: 100vh;
+      background: radial-gradient(ellipse at 12% 0%, #7052d51a, transparent 36%),
+                  radial-gradient(ellipse at 95% 28%, #4166d512, transparent 32%), var(--bg);
+      color: var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { font: inherit; cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    button:focus-visible, a:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 4px;
+    }
+    svg { display: block; }
+    .icon {
+      width: 20px;
+      height: 20px;
+      flex: none;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .shell { width: min(100% - 64px, 1160px); margin-inline: auto; }
+    .skip-link {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      z-index: 10;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: var(--surface);
+      transform: translateY(-160%);
+    }
+    .skip-link:focus { transform: translateY(0); }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: var(--glass);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(18px);
+    }
+    .topbar {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 750; letter-spacing: -.04em; }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 41px;
+      height: 41px;
+      border-radius: 13px;
+      background: linear-gradient(140deg, #987fff, #5537c8);
+      color: white;
+      font-size: 1rem;
+      letter-spacing: -.07em;
+      box-shadow: 0 4px 18px #7955e83b;
+    }
+    .brand-name { font-size: 1.1rem; }
+    .nav { display: flex; align-items: center; gap: 5px; }
+    .nav a {
+      padding: 8px 13px;
+      border-radius: 10px;
+      color: var(--muted);
+      font-size: .9rem;
+      font-weight: 600;
+    }
+    .nav a:hover, .nav a[aria-current="location"] { color: var(--text); background: var(--surface-raised); }
+    .theme-toggle {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line-strong);
+      border-radius: 13px;
+      color: var(--text);
+      background: var(--surface);
+    }
+    .theme-toggle:hover { border-color: var(--accent); }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .shortcut {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 42px;
+      padding: 0 11px;
+      border: 1px solid var(--line-strong);
+      border-radius: 13px;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: .8rem;
+    }
+    .shortcut:hover { border-color: var(--accent); color: var(--text); }
+    kbd {
+      padding: 2px 6px;
+      border: 1px solid var(--line-strong);
+      border-radius: 5px;
+      background: var(--surface-raised);
+      color: var(--muted);
+      font: 600 .75rem ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+    main { padding-top: 32px; }
+    .hero-grid { display: grid; grid-template-columns: 1.65fr 1fr; gap: 18px; }
+    .panel {
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      min-height: 360px;
+      padding: clamp(26px, 4vw, 48px);
+      background: var(--hero);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -50px -95px auto;
+      width: 230px;
+      height: 230px;
+      border: 1px solid #a99aff20;
+      border-radius: 50%;
+      box-shadow: 0 0 0 24px #a99aff09, 0 0 0 48px #a99aff08, 0 0 0 72px #a99aff06;
+      pointer-events: none;
+    }
+    .availability {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 11px;
+      border: 1px solid #49c99745;
+      border-radius: 999px;
+      background: #35bd8a12;
+      color: var(--green);
+      font-size: .78rem;
+      font-weight: 650;
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 3px #4bd59d24;
+    }
+    .eyebrow {
+      margin: 22px 0 5px;
+      color: var(--accent);
+      font-size: .78rem;
+      font-weight: 750;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, p { margin: 0; }
+    h1 {
+      font-size: clamp(2.6rem, 5.4vw, 4.7rem);
+      line-height: 1.06;
+      letter-spacing: -.045em;
+      font-weight: 720;
+    }
+    .role { margin-top: 10px; font-size: clamp(1rem, 2vw, 1.3rem); font-weight: 600; letter-spacing: -.025em; }
+    .intro { max-width: 54ch; margin-top: 12px; color: var(--muted); font-size: 1rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; z-index: 1; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 44px;
+      padding: 10px 17px;
+      border: 1px solid var(--line-strong);
+      border-radius: 12px;
+      background: var(--surface-raised);
+      color: var(--text);
+      font-size: .9rem;
+      font-weight: 650;
+    }
+    .button.primary { background: var(--accent-solid); border-color: transparent; color: #fff; }
+    .button.primary:hover { background: var(--accent-hover); }
+    .button:not(.primary):hover { border-color: var(--accent); }
+    .visual {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 360px;
+      padding: 22px;
+      background: radial-gradient(ellipse at 50% 42%, #6547c94a, transparent 58%),
+                  linear-gradient(150deg, #242043, #141b35 85%);
+      color: #efedff;
+    }
+    .visual::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(#b6aaff12 1px, transparent 1px),
+                        linear-gradient(90deg, #b6aaff12 1px, transparent 1px);
+      background-size: 27px 27px;
+      mask-image: linear-gradient(#000, #0007);
+      pointer-events: none;
+    }
+    .visual-top, .visual-bottom { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .visual-top { color: #c4b9ff; font-size: .69rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+    .visual-top span:last-child { color: #a8a4c4; letter-spacing: .08em; }
+    .orbit {
+      position: absolute;
+      width: min(88%, 330px);
+      aspect-ratio: 1;
+      top: 46%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: grid;
+      place-items: center;
+      filter: drop-shadow(0 0 18px #8061ff55);
+      pointer-events: none;
+    }
+    .orbit svg { width: 100%; height: 100%; overflow: visible; }
+    .visual-bottom {
+      margin-top: auto;
+      padding: 10px 12px;
+      border: 1px solid #ffffff25;
+      border-radius: 13px;
+      background: #131629a8;
+      backdrop-filter: blur(10px);
+    }
+    .clock-label { color: #b9b7d0; font-size: .72rem; font-weight: 600; }
+    .clock-caption { display: inline-flex; align-items: center; gap: 8px; }
+    .clock { font-variant-numeric: tabular-nums; font-size: .95rem; font-weight: 650; }
+    .clock-icon { color: #b8a9ff; }
+    .section { margin-top: 52px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 19px; }
+    .section-kicker { margin-bottom: 4px; color: var(--accent); font-size: .72rem; font-weight: 750; letter-spacing: .15em; text-transform: uppercase; }
+    h2 { font-size: clamp(1.7rem, 3.2vw, 2.5rem); letter-spacing: -.05em; line-height: 1.15; }
+    .section-count { color: var(--muted); font-size: .8rem; font-variant-numeric: tabular-nums; }
+    .grid-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .project-card, .skill-card { overflow: hidden; }
+    .project-art {
+      position: relative;
+      height: clamp(135px, 16vw, 190px);
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      background: var(--art-bg);
+      color: var(--art-color);
+    }
+    .project-art::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(currentColor 1px, transparent 1px),
+                        linear-gradient(90deg, currentColor 1px, transparent 1px);
+      background-size: 20px 20px;
+      opacity: .1;
+    }
+    .project-art svg { position: relative; width: 100%; height: 100%; }
+    .art-logic { --art-bg: radial-gradient(ellipse at center, #443079, #211c3d 75%); --art-color: #c2afff; }
+    .art-agent { --art-bg: radial-gradient(ellipse at center, #263f79, #182540 75%); --art-color: #96b8ff; }
+    .art-robot { --art-bg: radial-gradient(ellipse at center, #194b55, #162e3d 75%); --art-color: #83dfd7; }
+    .project-body { padding: 21px; }
+    .project-index { color: var(--accent); font-size: .72rem; font-weight: 700; letter-spacing: .12em; }
+    h3 { margin-top: 5px; font-size: 1.25rem; line-height: 1.25; letter-spacing: -.035em; }
+    .card-description { margin-top: 8px; color: var(--muted); font-size: .92rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 17px 0 0; padding: 0; list-style: none; }
+    .tag {
+      padding: 4px 9px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface-raised);
+      color: var(--muted);
+      font-size: .73rem;
+      font-weight: 600;
+    }
+    .skill-card { padding: 0; }
+    .skill-icon {
+      display: grid;
+      place-items: center;
+      width: 43px;
+      height: 43px;
+      border: 1px solid var(--line-strong);
+      border-radius: 13px;
+      background: var(--surface-raised);
+      color: var(--accent);
+      font-weight: 750;
+      font-size: .9rem;
+    }
+    .skill-card:nth-child(2) .skill-icon { color: var(--blue); }
+    .skill-card:nth-child(3) .skill-icon { color: var(--green); }
+    .skill-card h3 { margin: 0; font: inherit; letter-spacing: normal; }
+    .skill-trigger {
+      display: block;
+      width: 100%;
+      padding: 23px;
+      border: 0;
+      border-radius: var(--radius);
+      background: transparent;
+      color: var(--text);
+      text-align: left;
+    }
+    .skill-trigger:focus-visible { outline-offset: -4px; }
+    .skill-top { display: flex; align-items: center; justify-content: space-between; }
+    .skill-chevron { color: var(--muted); }
+    .skill-trigger[aria-expanded="true"] .skill-chevron { transform: rotate(180deg); }
+    .skill-name { display: block; margin-top: 14px; font-size: 1.25rem; font-weight: 700; letter-spacing: -.035em; }
+    .skill-summary { display: block; margin-top: 8px; color: var(--muted); font-size: .92rem; }
+    .skill-detail { margin: 0 23px 20px; padding-top: 13px; border-top: 1px solid var(--line); }
+    .skill-detail p { color: var(--accent); font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .skill-detail ul { margin: 7px 0 0; padding-left: 19px; color: var(--muted); font-size: .9rem; }
+    .contact {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding: clamp(22px, 4vw, 38px);
+      background: var(--hero);
+    }
+    .contact-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .email { color: var(--accent); font-weight: 650; overflow-wrap: anywhere; }
+    .email:hover { text-decoration: underline; }
+    .feedback { min-height: 1.5em; margin-top: 6px; color: var(--muted); font-size: .85rem; }
+    .tools-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    dialog {
+      width: min(100% - 32px, 520px);
+      max-height: min(85vh, 680px);
+      padding: 0;
+      border: 1px solid var(--line-strong);
+      border-radius: 20px;
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 25px 90px #0006;
+    }
+    dialog::backdrop { background: #08091499; backdrop-filter: blur(5px); }
+    .dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 17px 20px; border-bottom: 1px solid var(--line); }
+    .dialog-head h2 { font-size: 1.15rem; letter-spacing: -.025em; }
+    .close-button { width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-raised); color: var(--text); }
+    .palette-input, .terminal-input {
+      width: 100%;
+      padding: 13px 15px;
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      background: var(--surface-raised);
+      color: var(--text);
+      font: inherit;
+    }
+    input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .palette-body { padding: 16px; }
+    .command-list { list-style: none; padding: 0; margin: 12px 0 0; }
+    .command-option { padding: 11px 12px; border-radius: 10px; cursor: pointer; }
+    .command-option[aria-selected="true"], .command-option:hover { background: var(--surface-raised); color: var(--accent); }
+    .dialog-hint { padding: 10px 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: .75rem; }
+    .terminal-body { padding: 18px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .88rem; }
+    .terminal-log { max-height: 250px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--muted); }
+    .terminal-line { margin-bottom: 9px; }
+    .terminal-form { display: flex; align-items: center; gap: 9px; margin-top: 12px; color: var(--green); }
+    .terminal-input { min-width: 0; font-family: inherit; }
+    .toast { position: fixed; right: 18px; bottom: 18px; z-index: 8; max-width: calc(100% - 36px); padding: 12px 16px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface-raised); color: var(--text); box-shadow: var(--shadow); }
+    .dev-indicator { color: var(--accent); font-size: .75rem; font-weight: 650; }
+    :root[data-dev="on"] .panel { outline: 1px dashed var(--accent); outline-offset: -5px; }
+    [hidden] { display: none !important; }
+    footer { padding: 34px 0 24px; color: var(--muted); text-align: center; font-size: .8rem; }
+    @media (hover: hover) {
+      .project-card:hover, .skill-card:hover { border-color: var(--line-strong); }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .skill-chevron { transition: transform .2s ease; }
+      @media (hover: hover) {
+        .project-card:hover, .skill-card:hover { transform: translateY(-4px); }
+      }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      body, .panel, .button, .theme-toggle, .nav a, .skill-icon {
+        transition: background-color .22s ease, color .22s ease, border-color .22s ease,
+                    transform .22s ease, box-shadow .22s ease;
+      }
+      .status-dot { animation: pulse 2.6s ease-out infinite; }
+      @keyframes pulse {
+        0%, 100% { box-shadow: 0 0 0 3px #4bd59d24; }
+        50% { box-shadow: 0 0 0 6px #4bd59d0a; }
+      }
+      .reveal-ready { transition: opacity .5s ease, transform .5s ease; }
+      .reveal-ready:not(.revealed) { opacity: .7; transform: translateY(10px); }
+      .reveal-ready:focus-within { opacity: 1; transform: none; }
+    }
+    @media (max-width: 850px) {
+      .shell { width: min(100% - 40px, 1160px); }
+      .hero-grid { grid-template-columns: 1.35fr 1fr; }
+      .hero { padding: 26px; }
+      .visual { padding: 16px; }
+      .grid-three { gap: 12px; }
+      .project-body, .skill-trigger { padding: 16px; }
+    }
+    @media (max-width: 680px) {
+      html { scroll-padding-top: 120px; }
+      .shell { width: min(100% - 28px, 1160px); }
+      .topbar { min-height: 0; padding: 12px 0 8px; flex-wrap: wrap; gap: 8px; }
+      .brand { order: 0; }
+      .header-actions { order: 1; }
+      .shortcut { width: 42px; justify-content: center; padding: 0; }
+      .shortcut-label, .shortcut kbd { display: none; }
+      .nav { order: 2; width: 100%; justify-content: space-between; }
+      .nav a { flex: 1; text-align: center; padding: 7px; }
+      main { padding-top: 16px; }
+      .hero-grid, .grid-three { grid-template-columns: 1fr; }
+      .hero { min-height: 0; padding: 25px 21px; }
+      .visual { min-height: 260px; }
+      .orbit { width: min(54%, 220px); top: 44%; }
+      .section { margin-top: 34px; }
+      .project-art { height: 155px; }
+      .project-body, .skill-trigger { padding: 19px; }
+      .contact { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+    @media (max-width: 360px) {
+      .brand { gap: 8px; }
+      .brand-mark { width: 36px; height: 36px; }
+      .brand-name { font-size: .9rem; }
+      .header-actions { gap: 6px; }
+      .shortcut, .theme-toggle { width: 38px; height: 38px; min-height: 38px; }
+      .hero-actions .button { padding-inline: 11px; }
+    }
+
+    /* Decorative layers stay behind the content and never intercept input. */
+    body { isolation: isolate; }
+    .atmosphere {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .atmosphere::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(#9a9cdd0b 1px, transparent 1px),
+                        linear-gradient(90deg, #9a9cdd0b 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: linear-gradient(#000b, transparent 90%);
+    }
+    .aurora {
+      position: absolute;
+      width: min(850px, 85vw);
+      height: min(540px, 65vh);
+      border-radius: 50%;
+      filter: blur(75px);
+      opacity: .24;
+      background: linear-gradient(125deg, #6731d9, #215fd0 55%, #09a8bb);
+      top: -30%;
+      left: 12%;
+    }
+    :root[data-theme="light"] .aurora { opacity: .13; }
+    .spotlight {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 460px;
+      height: 460px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #8c72ff20, transparent 68%);
+      transform: translate3d(-600px, -600px, 0);
+    }
+    .particle {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: .32;
+    }
+    .hero { background: var(--hero); }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; }
+    .eyebrow::before { content: ""; width: 22px; height: 2px; background: linear-gradient(90deg, var(--accent), var(--blue)); }
+    .hero h1 { letter-spacing: -.055em; }
+    .name-accent {
+      color: var(--accent);
+      background: linear-gradient(110deg, var(--accent), var(--blue));
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .role-text { display: inline-block; border-right: 2px solid var(--accent); padding-right: 4px; }
+    .visual { background: radial-gradient(ellipse at 50% 42%, #6547c96a, transparent 60%),
+                         linear-gradient(150deg, #242043, #101b35 85%); }
+    .orbit { filter: drop-shadow(0 0 22px #8061ff66); }
+    .orbit-ring { transform-origin: 160px 160px; }
+    .project-card { position: relative; }
+    .project-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      padding: 1px;
+      border-radius: inherit;
+      background: conic-gradient(from var(--border-angle, 0deg), transparent 15%, #a88aff 27%, #59d9ec 40%, transparent 53%, transparent 100%);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask-composite: exclude;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .project-card.in-view::after { opacity: .25; }
+    .project-card:hover::after, .project-card:focus-within::after { opacity: 1; }
+    .circuit-flow { stroke: #e0ceff; stroke-dasharray: 5 15; }
+    .agent-node { transform-box: fill-box; transform-origin: center; }
+    .radar-sweep { transform-origin: 160px 85px; }
+    .project-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .filters { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 13px; background: var(--surface); }
+    .filter {
+      min-height: 38px;
+      padding: 6px 12px;
+      border: 0;
+      border-radius: 9px;
+      color: var(--muted);
+      background: transparent;
+      font-size: .8rem;
+      font-weight: 650;
+    }
+    .filter[aria-pressed="true"] { background: var(--surface-raised); color: var(--accent); }
+    .filter:hover { color: var(--text); }
+    .terminal-hint { margin-top: 10px; color: var(--muted); font-size: .72rem; }
+    .button.primary {
+      background: linear-gradient(115deg, var(--accent-solid), #6449d7, var(--accent-hover));
+      background-size: 200% 100%;
+      background-position: left center;
+    }
+    .button.primary:hover { background-position: right center; }
+    @property --border-angle {
+      syntax: "<angle>";
+      inherits: false;
+      initial-value: 0deg;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .aurora { animation: aurora-drift 26s ease-in-out infinite alternate; }
+      .particle { animation: float-particle var(--duration, 12s) ease-in-out var(--delay, 0s) infinite alternate; }
+      @keyframes aurora-drift {
+        from { transform: translate3d(-8%, -8%, 0) rotate(-12deg); }
+        to { transform: translate3d(18%, 20%, 0) rotate(12deg); }
+      }
+      @keyframes float-particle {
+        from { transform: translate3d(0, 0, 0); opacity: .15; }
+        to { transform: translate3d(12px, -24px, 0); opacity: .5; }
+      }
+      .hero > :not(.hero-actions), .hero-actions, .visual {
+        animation: enter .65s cubic-bezier(.2,.7,.2,1) both;
+      }
+      .hero > :nth-child(2) { animation-delay: .07s; }
+      .hero > :nth-child(3) { animation-delay: .13s; }
+      .hero > :nth-child(4) { animation-delay: .19s; }
+      .hero > :nth-child(5) { animation-delay: .25s; }
+      .hero-actions { animation-delay: .31s; }
+      .visual { animation-delay: .15s; }
+      .orbit-ring { animation: orbit-rotate 40s linear infinite; }
+      @keyframes orbit-rotate { to { transform: rotate(360deg); } }
+      @keyframes enter {
+        from { opacity: 0; transform: translate3d(0, 10px, 0); }
+        to { opacity: 1; transform: translate3d(0, 0, 0); }
+      }
+      .role-text { animation: type-role 1.25s steps(17, end) .45s both, caret 1s step-end .45s 3 forwards; }
+      @keyframes type-role {
+        from { clip-path: inset(0 100% 0 0); }
+        to { clip-path: inset(0 0 0 0); }
+      }
+      @keyframes caret { 50%, 100% { border-color: transparent; } }
+      .project-art svg { transition: transform .3s ease; }
+      .button.primary { transition: background-position .3s ease; }
+      .project-card::after { animation: border-turn 5s linear infinite; animation-play-state: paused; transition: opacity .25s ease; }
+      .project-card:hover::after, .project-card:focus-within::after { animation-play-state: running; }
+      @keyframes border-turn { to { --border-angle: 360deg; } }
+      .circuit-flow { animation: circuit 3s linear infinite; }
+      @keyframes circuit { to { stroke-dashoffset: -40; } }
+      .agent-node { animation: node-pulse 3s ease-in-out infinite alternate; }
+      .agent-node:nth-child(2n) { animation-delay: .7s; }
+      @keyframes node-pulse { to { opacity: .45; } }
+      .radar-sweep { animation: radar 7s linear infinite; }
+      @keyframes radar { to { transform: rotate(360deg); } }
+      .project-card:not(.in-view) :is(.circuit-flow, .agent-node, .radar-sweep) { animation-play-state: paused; }
+      .project-card {
+        transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+      }
+      @media (hover: hover) and (pointer: fine) {
+        .project-card:hover {
+          transform: perspective(900px) translateY(-5px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+        }
+        .project-card:hover .project-art svg { transform: scale(1.04); }
+      }
+      .button, .theme-toggle, .shortcut {
+        transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0);
+      }
+      .button:active, .theme-toggle:active, .shortcut:active {
+        transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0) scale(.97);
+      }
+      .page-hidden *, .page-hidden *::before, .page-hidden *::after { animation-play-state: paused !important; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .particle, .spotlight { display: none; }
+      .role-text { border-right: 0; }
+      .project-card:hover .project-art svg { transform: none; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+    @media (hover: none), (pointer: coarse) {
+      .spotlight { display: none; }
+    }
+    @media (max-width: 680px) {
+      .section-heading { align-items: flex-start; flex-direction: column; gap: 12px; }
+      .aurora { filter: blur(45px); }
+    }
+
+    /* The profile and its illustration share one continuous surface. */
+    .hero-grid {
+      position: relative;
+      isolation: isolate;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 0;
+      overflow: hidden;
+      border: 1px solid var(--line-strong);
+      border-radius: 30px;
+      background: radial-gradient(ellipse at 80% 42%, #5d42d05c, transparent 43%),
+                  radial-gradient(ellipse at 100% 100%, #176e9c35, transparent 40%),
+                  linear-gradient(115deg, #19192c, #11182d 80%);
+      box-shadow: var(--shadow);
+    }
+    :root[data-theme="light"] .hero-grid {
+      background: radial-gradient(ellipse at 80% 42%, #a99aff50, transparent 43%),
+                  radial-gradient(ellipse at 100% 100%, #64b6f435, transparent 40%),
+                  linear-gradient(115deg, #f3ecff, #e6efff 80%);
+    }
+    .hero-grid::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background-image: linear-gradient(#a99aff12 1px, transparent 1px),
+                        linear-gradient(90deg, #a99aff12 1px, transparent 1px);
+      background-size: 32px 32px;
+      mask-image: linear-gradient(90deg, transparent 10%, #000 85%);
+      pointer-events: none;
+    }
+    .hero-grid::after {
+      content: "";
+      position: absolute;
+      inset: 0 12% auto;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #ad8cff, #59d9ec, transparent);
+      pointer-events: none;
+    }
+    .hero-grid > .panel {
+      min-width: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+    .hero-grid .hero { min-height: 420px; padding: clamp(30px, 4.2vw, 56px); }
+    .hero-grid .hero::after { display: none; }
+    .hero-grid h1 { font-size: clamp(2.6rem, 5.6vw, 5.2rem); }
+    .hero-grid .visual { min-height: 420px; padding: 22px; }
+    .hero-grid .visual::before { opacity: .35; }
+    .hero-grid .orbit { width: min(94%, 420px); top: 46%; }
+    @media (max-width: 850px) {
+      .hero-grid { grid-template-columns: 1.25fr 1fr; }
+      .hero-grid .hero { padding: 26px; }
+      .hero-grid .visual { padding: 16px; }
+    }
+    @media (max-width: 680px) {
+      .hero-grid { grid-template-columns: 1fr; border-radius: 22px; }
+      .hero-grid .hero { min-height: 0; padding: 25px 21px; }
+      .hero-grid .visual { min-height: 250px; border-top: 1px solid var(--line-strong); }
+      .hero-grid .orbit { width: min(62%, 240px); top: 44%; }
+    }
+
+    /* Project showcase */
+    .showcase-heading { align-items: flex-end; }
+    .showcase-intro { margin-top: 7px; color: var(--muted); font-size: .95rem; }
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .showcase-grid .project-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+    }
+    .showcase-grid .featured-project, .showcase-grid .wide-project { grid-column: span 2; }
+    .showcase-grid .featured-project {
+      background: linear-gradient(145deg, #7761e014, transparent 65%), var(--surface);
+      border-color: #9d86ef55;
+    }
+    .showcase-grid .project-art { flex: none; height: 155px; }
+    .showcase-grid .featured-project .project-art { height: 210px; }
+    .featured-project .project-art svg { max-width: 510px; margin-inline: auto; }
+    .art-caption {
+      position: absolute;
+      top: 14px;
+      left: 17px;
+      z-index: 1;
+      font: 700 .67rem ui-monospace, SFMono-Regular, Consolas, monospace;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .art-factory { --art-bg: radial-gradient(ellipse at center, #28576b, #193243 78%); --art-color: #9be0ed; }
+    .art-spam { --art-bg: radial-gradient(ellipse at center, #69405e, #36243b 78%); --art-color: #f1b3d7; }
+    .art-vision { --art-bg: radial-gradient(ellipse at center, #4e3878, #28213f 78%); --art-color: #c9b7ff; }
+    .showcase-grid .project-body {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      padding: 20px;
+    }
+    .showcase-grid .project-index { line-height: 1.45; }
+    .showcase-grid .project-body h3 { margin-top: 7px; }
+    .featured-project .project-body h3 { font-size: clamp(1.65rem, 3vw, 2.25rem); letter-spacing: -.05em; }
+    .showcase-grid .tags { margin-bottom: 15px; }
+    .showcase-grid .tag { font-size: .73rem; }
+    .project-highlight {
+      padding: 8px 11px;
+      border-left: 2px solid var(--accent);
+      color: var(--accent);
+      font-size: .82rem;
+      font-weight: 650;
+    }
+    .project-actions { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px 14px; margin-top: auto; padding-top: 12px; }
+    .project-details { margin-top: auto; padding-top: 12px; }
+    .project-actions .project-details { flex: 1 1 150px; margin: 0; padding: 0; }
+    .project-details summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 44px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .85rem;
+      font-weight: 650;
+      cursor: pointer;
+      list-style: none;
+    }
+    .project-details summary::-webkit-details-marker { display: none; }
+    .project-details summary::after { content: "+"; color: var(--accent); font-size: 1.2rem; }
+    .project-details[open] summary::after { content: "−"; }
+    .project-details summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .project-details p:not(.project-highlight) { margin: 4px 0 10px; color: var(--muted); font-size: .88rem; }
+    .demo-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 40px;
+      padding: 7px 13px;
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      color: var(--accent);
+      background: var(--surface-raised);
+      font-size: .82rem;
+      font-weight: 700;
+    }
+    .demo-link:hover { border-color: var(--accent); }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+    @media (min-width: 1051px) {
+      .showcase-grid .wide-project { display: grid; grid-template-columns: .9fr 1.1fr; }
+      .showcase-grid .wide-project .project-art { height: 100%; min-height: 190px; }
+    }
+    @media (max-width: 1050px) {
+      .showcase-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .showcase-grid .featured-project, .showcase-grid .wide-project {
+        display: grid;
+        grid-template-columns: .9fr 1.1fr;
+      }
+      .showcase-grid .featured-project .project-art, .showcase-grid .wide-project .project-art { height: 100%; min-height: 200px; }
+    }
+    @media (max-width: 680px) {
+      .showcase-heading { align-items: flex-start; }
+      .showcase-grid { grid-template-columns: minmax(0, 1fr); }
+      .showcase-grid .featured-project, .showcase-grid .wide-project {
+        display: flex;
+        grid-column: span 1;
+      }
+      .showcase-grid .featured-project .project-art { height: 185px; min-height: 0; }
+      .showcase-grid .wide-project .project-art { height: 155px; min-height: 0; }
+      .showcase-grid .project-body { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true">
+    <div class="aurora"></div>
+    <div class="spotlight" id="spotlight"></div>
+    <div id="particles"></div>
+  </div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell topbar">
+      <a class="brand" href="#home" aria-label="Dhrupad Gupta, home">
+        <span class="brand-mark" aria-hidden="true">DG</span><span class="brand-name">Dhrupad Gupta</span>
+      </a>
+      <nav class="nav" aria-label="Portfolio navigation">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button class="shortcut" id="open-palette" type="button" aria-haspopup="dialog" aria-label="Open command palette">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+          <span class="shortcut-label">Commands</span> <kbd id="shortcut-hint">Ctrl K</kbd>
+        </button>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch theme">
+          <svg class="icon" id="theme-icon" viewBox="0 0 24 24" aria-hidden="true"></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="shell" id="main">
+    <section class="hero-grid" id="home" aria-labelledby="profile-name">
+      <div class="panel hero">
+        <span class="availability"><span class="status-dot" aria-hidden="true"></span>Available for opportunities</span>
+        <p class="eyebrow">Developer portfolio</p>
+        <h1 id="profile-name">Dhrupad <span class="name-accent">Gupta</span></h1>
+        <p class="role"><span class="role-text">Software Engineer</span></p>
+        <p class="intro">I build at the intersection of software, AI and electronics, exploring intelligent tools and connected systems.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#projects">Explore projects <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+          <a class="button" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <div class="panel visual" aria-label="Abstract technology illustration and local time">
+        <div class="visual-top" aria-hidden="true"><span>Signal / 01</span><span>DG</span></div>
+        <!-- A wireframe sphere, drawn entirely in the document. -->
+        <div class="orbit" aria-hidden="true">
+          <svg viewBox="0 0 320 320">
+            <defs>
+              <radialGradient id="sphere-fill" cx="35%" cy="25%">
+                <stop stop-color="#957bff" stop-opacity=".65"/>
+                <stop offset=".6" stop-color="#5543bc" stop-opacity=".35"/>
+                <stop offset="1" stop-color="#22234d" stop-opacity=".1"/>
+              </radialGradient>
+              <linearGradient id="wire" x2="1" y2="1">
+                <stop stop-color="#e0caff"/><stop offset="1" stop-color="#688fff"/>
+              </linearGradient>
+            </defs>
+            <g transform="rotate(-24 160 160)">
+              <circle cx="160" cy="160" r="124" fill="none" stroke="#a69aff" stroke-width=".8" stroke-dasharray="2 7" opacity=".55"/>
+              <g class="orbit-ring" fill="none" stroke="#b9adff" opacity=".7">
+                <path d="M160 30v10m0 240v10M30 160h10m240 0h10"/>
+                <circle cx="160" cy="36" r="2" fill="#9deaff" stroke="none"/>
+              </g>
+              <circle cx="160" cy="160" r="105" fill="url(#sphere-fill)" stroke="url(#wire)" stroke-width="1.5"/>
+              <g fill="none" stroke="url(#wire)" stroke-width="1.05" opacity=".8">
+                <ellipse cx="160" cy="160" rx="82" ry="105"/>
+                <ellipse cx="160" cy="160" rx="54" ry="105"/>
+                <ellipse cx="160" cy="160" rx="25" ry="105"/>
+                <ellipse cx="160" cy="160" rx="105" ry="82"/>
+                <ellipse cx="160" cy="160" rx="105" ry="54"/>
+                <ellipse cx="160" cy="160" rx="105" ry="25"/>
+                <path d="M55 160h210M160 55v210"/>
+              </g>
+              <ellipse cx="160" cy="160" rx="147" ry="42" fill="none" stroke="#b29aff" stroke-width="1.5" opacity=".85"/>
+              <circle cx="305" cy="154" r="4" fill="#e1d2ff"/>
+              <circle cx="36" cy="137" r="3" fill="#91b4ff"/>
+            </g>
+          </svg>
+        </div>
+        <div class="visual-bottom">
+          <span class="clock-caption">
+            <svg class="icon clock-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span class="clock-label">Local time</span>
+          </span>
+          <time class="clock" id="local-clock">--:--:--</time>
+        </div>
+      </div>
+    </section>
+    <section class="section showcase" id="projects" aria-labelledby="projects-title">
+      <div class="section-heading showcase-heading">
+        <div>
+          <p class="section-kicker">Portfolio / Selected work</p>
+          <h2 id="projects-title">Project showcase</h2>
+          <p class="showcase-intro">Explore projects across AI, software and connected systems.</p>
+        </div>
+        <div class="project-tools">
+          <div class="filters" role="group" aria-label="Filter projects">
+            <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="filter" type="button" data-filter="ai" aria-pressed="false">AI</button>
+            <button class="filter" type="button" data-filter="full-stack" aria-pressed="false">Full Stack</button>
+            <button class="filter" type="button" data-filter="iot" aria-pressed="false">IoT</button>
+            <button class="filter" type="button" data-filter="machine-learning" aria-pressed="false">Machine Learning</button>
+          </div>
+          <span class="section-count" id="project-count" role="status" aria-live="polite">06 / 06</span>
+        </div>
+      </div>
+      <div class="showcase-grid">
+        <article class="panel project-card featured-project" data-category="ai full-stack" data-reveal>
+          <div class="project-art art-logic" aria-hidden="true">
+            <span class="art-caption">LogicForge / HDL</span>
+            <svg viewBox="0 0 320 170" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="119" y="44" width="82" height="82" rx="12" fill="#6e50bd55"/>
+              <rect x="130" y="55" width="60" height="60" rx="7"/>
+              <path d="m149 76-10 9 10 9m22-18 10 9-10 9m-8-22-6 26"/>
+              <path d="M134 44V28h-24l-12-12m49 28V25m13 19V22m13 22V29h24l12-12m-75 109v16h-25l-12 12m49-28v20m14-20v23m14-23v16h25l12 12M119 59H94L80 45H52m67 28H89m30 12H72l-12 12H40m79 3H93m26 13H86l-15 15H48m153-69h25l14-14h28m-67 28h30m-30 12h47l12 12h20m-79 3h26m-26 13h33l15 15h23"/>
+              <path class="circuit-flow" d="M40 97h20l12-12h47m82 0h47l12 12h20M98 16l12 12h24v16m13 82v36"/>
+              <g fill="currentColor"><circle cx="98" cy="16" r="2"/><circle cx="209" cy="17" r="2"/><circle cx="40" cy="97" r="2"/><circle cx="280" cy="97" r="2"/></g>
+            </svg>
+          </div>
+          <div class="project-body">
+            <p class="project-index">01 / Featured · AI Engineering / Full Stack</p>
+            <h3>LogicForge AI</h3>
+            <p class="card-description">An AI engineering assistant for Verilog generation and verification.</p>
+            <ul class="tags" aria-label="Technologies"><li class="tag">Python</li><li class="tag">FastAPI</li><li class="tag">Next.js</li><li class="tag">React</li><li class="tag">TypeScript</li><li class="tag">Docker</li></ul>
+            <p class="project-highlight">Self-correcting AI workflow · 146 automated tests</p>
+            <div class="project-actions">
+              <details class="project-details"><summary>Project details</summary><p>An AI-powered engineering assistant that converts natural-language requirements into Verilog code and automatically compiles, simulates and verifies the output.</p></details>
+              <a class="demo-link" href="https://logic-forge-ai.vercel.app" target="_blank" rel="noopener noreferrer">Live demo <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+            </div>
+          </div>
+        </article>
+        <article class="panel project-card" data-category="ai" data-reveal>
+          <div class="project-art art-factory" aria-hidden="true">
+            <svg viewBox="0 0 320 170" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <g opacity=".55"><path d="M51 47h47m-47 13h34m-34 13h43M51 86h29M224 42h44m-35 13h35m-45 13h45"/></g>
+              <g fill="#25465a"><ellipse cx="148" cy="53" rx="44" ry="15"/><path d="M104 53v49c0 20 88 20 88 0V53M104 77c0 20 88 20 88 0"/><ellipse cx="148" cy="53" rx="44" ry="15"/></g>
+              <circle cx="202" cy="101" r="23" fill="#25465a"/><path d="m219 118 18 18m-43-36 6 6 11-13"/>
+            </svg>
+          </div>
+          <div class="project-body">
+            <p class="project-index">02 / Industrial AI / RAG</p><h3>FactoryMind</h3>
+            <p class="card-description">Evidence-backed industrial troubleshooting from technical manuals and fault codes.</p>
+            <ul class="tags" aria-label="Technologies"><li class="tag">Python</li><li class="tag">FastAPI</li><li class="tag">PostgreSQL</li><li class="tag">pgvector</li></ul>
+            <details class="project-details"><summary>Project details</summary><p>An intelligent industrial troubleshooting assistant that retrieves information from technical manuals, SOPs and fault-code databases to provide evidence-backed recommendations.</p><p class="project-highlight">Hybrid search and custom retrieval evaluation benchmark.</p></details>
+          </div>
+        </article>
+        <article class="panel project-card" data-category="ai" data-reveal>
+          <div class="project-art art-agent" aria-hidden="true">
+            <svg viewBox="0 0 320 170" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+              <g opacity=".5"><ellipse cx="160" cy="85" rx="104" ry="50" transform="rotate(-17 160 85)"/><ellipse cx="160" cy="85" rx="104" ry="50" transform="rotate(17 160 85)"/></g>
+              <path d="m160 85-67-38m67 38 68-39m-68 39-64 42m64-42 67 42"/>
+              <g fill="#263d71"><circle cx="93" cy="47" r="13"/><circle cx="228" cy="46" r="13"/><circle cx="96" cy="127" r="13"/><circle cx="227" cy="127" r="13"/></g>
+              <rect x="135" y="60" width="50" height="50" rx="16" fill="#344e88" transform="rotate(45 160 85)"/>
+              <path d="m148 85 8-8 8 8-8 8zm13-8 8 8-8 8"/>
+              <g fill="currentColor"><circle class="agent-node" cx="93" cy="47" r="4"/><circle class="agent-node" cx="228" cy="46" r="4"/><circle class="agent-node" cx="96" cy="127" r="4"/><circle class="agent-node" cx="227" cy="127" r="4"/></g>
+            </svg>
+          </div>
+          <div class="project-body">
+            <p class="project-index">03 / AI / Real-Time Collaboration</p><h3>Novexa</h3>
+            <p class="card-description">Real-time AI meetings with speech recognition and spoken AI responses.</p>
+            <ul class="tags" aria-label="Technologies"><li class="tag">IBM watsonx</li><li class="tag">Granite</li><li class="tag">Next.js</li><li class="tag">Node.js</li><li class="tag">Socket.IO</li><li class="tag">MongoDB</li></ul>
+            <details class="project-details"><summary>Project details</summary><p>A real-time AI meeting and collaboration platform combining speech recognition, IBM Granite LLM and spoken AI responses.</p><p class="project-highlight">Top 50 worldwide at IBM TechXchange 2025.</p></details>
+          </div>
+        </article>
+        <article class="panel project-card" data-category="iot" data-reveal>
+          <div class="project-art art-robot" aria-hidden="true">
+            <svg viewBox="0 0 320 170" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <g opacity=".4"><circle cx="160" cy="85" r="66"/><circle cx="160" cy="85" r="49"/><path d="M83 85h154M160 10v150"/></g>
+              <path class="radar-sweep" d="M160 85V24a61 61 0 0 1 53 31Z" fill="#83dfd7" stroke="none" opacity=".2"/>
+              <rect x="119" y="61" width="82" height="47" rx="13" fill="#20525b"/><rect x="130" y="68" width="60" height="30" rx="8"/>
+              <circle cx="160" cy="83" r="10"/><circle cx="160" cy="83" r="4"/><path d="M160 61V45m-7 0h14m-36 63v13h58v-13"/>
+              <rect x="108" y="70" width="11" height="33" rx="4" fill="#20525b"/><rect x="201" y="70" width="11" height="33" rx="4" fill="#20525b"/>
+              <path d="M80 54a90 90 0 0 0 0 62m160-62a90 90 0 0 1 0 62"/>
+            </svg>
+          </div>
+          <div class="project-body">
+            <p class="project-index">04 / Robotics / IoT</p><h3>IoT Night Patrolling Robot</h3>
+            <p class="card-description">A Raspberry Pi surveillance robot with IR path following and live streams.</p>
+            <ul class="tags" aria-label="Technologies"><li class="tag">Raspberry Pi</li><li class="tag">Python</li><li class="tag">IR sensors</li><li class="tag">Electronics</li></ul>
+            <details class="project-details"><summary>Project details</summary><p>A Raspberry Pi-based surveillance robot featuring IR-based path following and camera and microphone streaming.</p></details>
+          </div>
+        </article>
+        <article class="panel project-card" data-category="machine-learning" data-reveal>
+          <div class="project-art art-spam" aria-hidden="true">
+            <svg viewBox="0 0 320 170" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <g opacity=".5"><path d="M49 55h38m-48 14h39m-29 14h29m153-28h40m-32 14h41m-42 14h29"/></g>
+              <rect x="95" y="46" width="130" height="79" rx="13" fill="#553349"/>
+              <path d="m99 54 61 44 61-44m-122 64 40-32m82 32-40-32"/>
+              <circle cx="218" cy="43" r="18" fill="#553349"/><path d="M218 34v10m0 6h.1"/>
+            </svg>
+          </div>
+          <div class="project-body">
+            <p class="project-index">05 / Machine Learning</p><h3>Spam Email Detection</h3>
+            <p class="card-description">Email classification using TF-IDF and Multinomial Naive Bayes.</p>
+            <ul class="tags" aria-label="Technologies"><li class="tag">Python</li><li class="tag">Scikit-learn</li><li class="tag">Streamlit</li></ul>
+            <details class="project-details"><summary>Project details</summary><p>An email classification application using TF-IDF feature extraction and Multinomial Naive Bayes to identify spam messages.</p></details>
+          </div>
+        </article>
+        <article class="panel project-card wide-project" data-category="computer-vision" data-reveal>
+          <div class="project-art art-vision" aria-hidden="true">
+            <svg viewBox="0 0 320 170" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M75 85c24-31 53-46 85-46s61 15 85 46c-24 31-53 46-85 46s-61-15-85-46Z" fill="#41345f"/>
+              <circle cx="160" cy="85" r="27"/><circle cx="160" cy="85" r="11"/>
+              <g fill="currentColor"><circle cx="75" cy="85" r="3"/><circle cx="113" cy="51" r="3"/><circle cx="160" cy="39" r="3"/><circle cx="207" cy="51" r="3"/><circle cx="245" cy="85" r="3"/><circle cx="207" cy="119" r="3"/><circle cx="160" cy="131" r="3"/><circle cx="113" cy="119" r="3"/></g>
+              <path d="M63 42v-9h20m174 9v-9h-20M63 128v9h20m174-9v9h-20" opacity=".7"/>
+            </svg>
+          </div>
+          <div class="project-body">
+            <p class="project-index">06 / Computer Vision</p><h3>Drowsiness Detection System</h3>
+            <p class="card-description">Real-time driver fatigue monitoring with facial landmarks and Eye Aspect Ratio.</p>
+            <ul class="tags" aria-label="Technologies"><li class="tag">Python</li><li class="tag">OpenCV</li><li class="tag">dlib</li><li class="tag">Raspberry Pi</li></ul>
+            <details class="project-details"><summary>Project details</summary><p>A real-time drowsiness monitoring system using facial landmarks and Eye Aspect Ratio to identify signs of driver fatigue.</p></details>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="section" id="skills" aria-labelledby="skills-title" data-reveal>
+      <div class="section-heading">
+        <div><p class="section-kicker">Toolkit</p><h2 id="skills-title">Technical skills</h2></div>
+        <span class="section-count">03 skills</span>
+      </div>
+      <div class="grid-three">
+        <article class="panel skill-card">
+          <h3><button class="skill-trigger" type="button" aria-expanded="false" aria-controls="python-detail">
+            <span class="skill-top"><span class="skill-icon" aria-hidden="true">Py</span><span class="skill-chevron" aria-hidden="true">⌄</span></span>
+            <span class="skill-name">Python</span>
+            <span class="skill-summary">Versatile programming for automation, AI workflows and backend development.</span>
+          </button></h3>
+          <div class="skill-detail" id="python-detail" hidden><p>Applications</p><ul><li>Automation and scripting</li><li>AI and data processing</li><li>Backend services</li></ul></div>
+        </article>
+        <article class="panel skill-card">
+          <h3><button class="skill-trigger" type="button" aria-expanded="false" aria-controls="javascript-detail">
+            <span class="skill-top"><span class="skill-icon" aria-hidden="true">JS</span><span class="skill-chevron" aria-hidden="true">⌄</span></span>
+            <span class="skill-name">JavaScript</span>
+            <span class="skill-summary">Interactive web experiences and application logic for the browser.</span>
+          </button></h3>
+          <div class="skill-detail" id="javascript-detail" hidden><p>Applications</p><ul><li>Browser interactions</li><li>Web application logic</li><li>API integration</li></ul></div>
+        </article>
+        <article class="panel skill-card">
+          <h3><button class="skill-trigger" type="button" aria-expanded="false" aria-controls="react-detail">
+            <span class="skill-top"><span class="skill-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1"/></svg>
+            </span><span class="skill-chevron" aria-hidden="true">⌄</span></span>
+            <span class="skill-name">React</span>
+            <span class="skill-summary">Component-based interfaces with reusable UI and responsive layouts.</span>
+          </button></h3>
+          <div class="skill-detail" id="react-detail" hidden><p>Applications</p><ul><li>Reusable UI components</li><li>Interactive dashboards</li><li>State-driven interfaces</li></ul></div>
+        </article>
+      </div>
+      <div class="tools-bar">
+        <button class="button" id="open-terminal" type="button" aria-haspopup="dialog">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 6 6 6-6 6m9 0h7"/></svg>
+          Open terminal
+        </button>
+      </div>
+    </section>
+    <section class="section" id="contact" aria-labelledby="contact-title" data-reveal>
+      <div class="panel contact">
+        <div>
+          <p class="section-kicker">Contact</p>
+          <h2 id="contact-title">Let’s connect</h2>
+          <p class="card-description"><a class="email" id="email" href="mailto:dhrupadgupta4@gmail.com">dhrupadgupta4@gmail.com</a></p>
+        </div>
+        <div>
+          <div class="contact-actions">
+            <a class="button primary" href="mailto:dhrupadgupta4@gmail.com">Email me</a>
+            <button class="button" id="copy-email" type="button">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/></svg>
+              Copy email
+            </button>
+            <button class="button" id="download-contact" type="button">Download contact</button>
+          </div>
+          <p class="feedback" id="copy-feedback" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="shell">Dhrupad Gupta · Developer portfolio <span class="dev-indicator" id="dev-indicator" hidden> · Developer mode</span></footer>
+  <dialog id="palette" aria-labelledby="palette-title">
+    <div class="dialog-head">
+      <h2 id="palette-title">Command palette</h2>
+      <button class="close-button" type="button" data-close aria-label="Close command palette">×</button>
+    </div>
+    <div class="palette-body">
+      <input class="palette-input" id="command-search" type="text" placeholder="Search commands…" aria-label="Search commands" role="combobox" aria-expanded="true" aria-controls="command-list" aria-autocomplete="list" autocomplete="off">
+      <ul class="command-list" id="command-list" role="listbox" aria-label="Commands"></ul>
+      <p id="no-commands" class="card-description" hidden>No matching commands.</p>
+    </div>
+    <p class="dialog-hint">↑ ↓ to select · Enter to run · Esc to close</p>
+  </dialog>
+  <dialog id="terminal" aria-labelledby="terminal-title">
+    <div class="dialog-head">
+      <h2 id="terminal-title">Developer terminal</h2>
+      <button class="close-button" type="button" data-close aria-label="Close terminal">×</button>
+    </div>
+    <div class="terminal-body">
+      <div class="terminal-log" id="terminal-log" role="log" aria-live="polite"><p>Type help to see available commands.</p></div>
+      <form class="terminal-form" id="terminal-form">
+        <label for="terminal-input" aria-label="Command">$</label>
+        <input class="terminal-input" id="terminal-input" autocomplete="off" spellcheck="false" placeholder="Enter a command">
+        <button class="close-button" type="submit" aria-label="Run command">↵</button>
+      </form>
+      <p class="terminal-hint">↑ ↓ Command history · Type help for commands</p>
+    </div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script>
+    const root = document.documentElement;
+    const themeButton = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+    const sun = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/>';
+    const moon = '<path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14Z"/>';
+    function syncTheme() {
+      const dark = root.dataset.theme === 'dark';
+      themeIcon.innerHTML = dark ? sun : moon;
+      themeButton.setAttribute('aria-label', 'Switch to ' + (dark ? 'light' : 'dark') + ' theme');
+    }
+    function toggleTheme() {
+      themeChosen = true;
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      syncTheme();
+      try { localStorage.setItem('profile-theme', root.dataset.theme); } catch {}
+    }
+    themeButton.addEventListener('click', toggleTheme);
+    const systemTheme = matchMedia('(prefers-color-scheme: light)');
+    let themeChosen = false;
+    try { themeChosen = ['light', 'dark'].includes(localStorage.getItem('profile-theme')); } catch {}
+    systemTheme.addEventListener('change', (event) => {
+      if (!themeChosen) {
+        root.dataset.theme = event.matches ? 'light' : 'dark';
+        syncTheme();
+      }
+    });
+    window.addEventListener('storage', (event) => {
+      if (event.key === 'profile-theme' && ['light', 'dark'].includes(event.newValue)) {
+        themeChosen = true;
+        root.dataset.theme = event.newValue;
+        syncTheme();
+      } else if (event.key === 'profile-theme' && event.newValue === null) {
+        themeChosen = false;
+        root.dataset.theme = systemTheme.matches ? 'light' : 'dark';
+        syncTheme();
+      }
+    });
+    syncTheme();
+
+    const clock = document.getElementById('local-clock');
+    const timeFormat = new Intl.DateTimeFormat(undefined, {
+      hour: '2-digit', minute: '2-digit', second: '2-digit'
+    });
+    function updateClock() {
+      const now = new Date();
+      clock.textContent = timeFormat.format(now);
+      clock.dateTime = now.toISOString();
+    }
+    let clockTimer;
+    function syncVisibility() {
+      root.classList.toggle('page-hidden', document.hidden);
+      clearInterval(clockTimer);
+      if (!document.hidden) {
+        updateClock();
+        clockTimer = setInterval(updateClock, 1000);
+      }
+    }
+    document.addEventListener('visibilitychange', syncVisibility);
+    syncVisibility();
+
+    const copyButton = document.getElementById('copy-email');
+    const feedback = document.getElementById('copy-feedback');
+    const email = document.getElementById('email').textContent.trim();
+    let feedbackTimer;
+    function copyWithSelection(text) {
+      const previousFocus = document.activeElement;
+      const field = document.createElement('textarea');
+      field.value = text;
+      field.setAttribute('readonly', '');
+      field.style.cssText = 'position:fixed;left:-9999px;top:0';
+      document.body.appendChild(field);
+      try {
+        field.select();
+        return document.execCommand('copy');
+      } finally {
+        field.remove();
+        previousFocus?.focus({ preventScroll: true });
+      }
+    }
+    async function copyEmail() {
+      clearTimeout(feedbackTimer);
+      feedback.textContent = '';
+      let copied = false;
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(email);
+          copied = true;
+        }
+      } catch {}
+      // Clipboard access can be blocked for file URLs or by browser permissions.
+      if (!copied) {
+        try { copied = copyWithSelection(email); } catch {}
+      }
+      feedback.textContent = copied
+        ? 'Email copied to clipboard.'
+        : 'Could not copy automatically. Select the email address to copy it.';
+      feedbackTimer = setTimeout(() => { feedback.textContent = ''; }, 6000);
+      return copied;
+    }
+    copyButton.addEventListener('click', copyEmail);
+
+    // Shared feedback and contact export are used by both the page and the palette.
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    function notify(message) {
+      clearTimeout(toastTimer);
+      toast.hidden = false;
+      toast.textContent = message;
+      toastTimer = setTimeout(() => { toast.hidden = true; }, 4000);
+    }
+    function downloadContact() {
+      const card = [
+        'BEGIN:VCARD', 'VERSION:3.0', 'N:Gupta;Dhrupad;;;',
+        'FN:Dhrupad Gupta', 'TITLE:Software Engineer',
+        'EMAIL;TYPE=INTERNET:' + email, 'END:VCARD', ''
+      ].join('\r\n');
+      let url;
+      try {
+        url = URL.createObjectURL(new Blob([card], { type: 'text/vcard;charset=utf-8' }));
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'dhrupad-gupta.vcf';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        notify('Contact card prepared.');
+      } catch {
+        notify('Could not prepare the contact card.');
+      } finally {
+        if (url) setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+    }
+    document.getElementById('download-contact').addEventListener('click', downloadContact);
+
+    document.querySelectorAll('.skill-trigger').forEach((button) => {
+      button.addEventListener('click', () => {
+        const expanded = button.getAttribute('aria-expanded') === 'true';
+        button.setAttribute('aria-expanded', String(!expanded));
+        document.getElementById(button.getAttribute('aria-controls')).hidden = expanded;
+      });
+    });
+
+    const palette = document.getElementById('palette');
+    const search = document.getElementById('command-search');
+    const commandList = document.getElementById('command-list');
+    const terminal = document.getElementById('terminal');
+    const terminalInput = document.getElementById('terminal-input');
+    const commands = [
+      { name: 'Toggle theme', run: () => { toggleTheme(); notify('Theme switched.'); } },
+      { name: 'Copy email', run: async () => { notify(await copyEmail() ? 'Email copied to clipboard.' : 'Could not copy email.'); } },
+      { name: 'View skills', run: () => navigateTo('#skills') },
+      { name: 'View profile', run: () => navigateTo('#home') },
+      { name: 'View projects', run: () => navigateTo('#projects') },
+      { name: 'Open terminal', run: openTerminal },
+      { name: 'Download contact card', run: downloadContact }
+    ];
+    function navigateTo(hash) {
+      const link = document.querySelector('a[href="' + hash + '"]');
+      if (link) link.click();
+    }
+    let matches = [];
+    let selected = 0;
+    function renderCommands() {
+      const query = search.value.trim().toLowerCase();
+      matches = commands.filter((command) => command.name.toLowerCase().includes(query));
+      selected = 0;
+      commandList.replaceChildren();
+      matches.forEach((command, index) => {
+        const option = document.createElement('li');
+        option.id = 'command-option-' + index;
+        option.className = 'command-option';
+        option.setAttribute('role', 'option');
+        option.textContent = command.name;
+        option.addEventListener('click', () => runCommand(index));
+        commandList.appendChild(option);
+      });
+      document.getElementById('no-commands').hidden = matches.length > 0;
+      highlightCommand();
+    }
+    function highlightCommand() {
+      [...commandList.children].forEach((option, index) => {
+        option.setAttribute('aria-selected', String(index === selected));
+      });
+      if (matches.length) search.setAttribute('aria-activedescendant', 'command-option-' + selected);
+      else search.removeAttribute('aria-activedescendant');
+    }
+    function openPalette() {
+      if (palette.open) return;
+      if (terminal.open) terminal.close();
+      search.value = '';
+      renderCommands();
+      palette.showModal();
+      search.focus();
+    }
+    function runCommand(index) {
+      const command = matches[index];
+      if (!command) return;
+      palette.close();
+      command.run();
+    }
+    document.getElementById('open-palette').addEventListener('click', openPalette);
+    search.addEventListener('input', renderCommands);
+    search.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        if (!matches.length) return;
+        selected = (selected + (event.key === 'ArrowDown' ? 1 : -1) + matches.length) % matches.length;
+        highlightCommand();
+        commandList.children[selected]?.scrollIntoView({ block: 'nearest' });
+      } else if (event.key === 'Enter') {
+        event.preventDefault();
+        runCommand(selected);
+      }
+    });
+    const isMac = /Mac|iPhone|iPad/.test(navigator.platform);
+    document.getElementById('shortcut-hint').textContent = isMac ? '⌘ K' : 'Ctrl K';
+    document.addEventListener('keydown', (event) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        openPalette();
+      }
+    });
+
+    // Native dialogs provide focus trapping and Escape behavior.
+    document.querySelectorAll('dialog').forEach((dialog) => {
+      dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', (event) => {
+        if (event.target !== dialog) return;
+        const bounds = dialog.getBoundingClientRect();
+        if (event.clientX < bounds.left || event.clientX > bounds.right ||
+            event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+      });
+    });
+    function openTerminal() {
+      if (terminal.open) return;
+      terminal.showModal();
+      terminalInput.focus();
+    }
+    document.getElementById('open-terminal').addEventListener('click', openTerminal);
+    const terminalLog = document.getElementById('terminal-log');
+    const terminalCommands = {
+      help: () => 'Commands: help, about, skills, projects, contact, theme, clear',
+      about: () => 'Dhrupad Gupta · Software Engineer',
+      skills: () => 'Python · JavaScript · React',
+      projects: () => 'LogicForge AI · FactoryMind · Novexa · IoT Night Patrolling Robot · Spam Email Detection · Drowsiness Detection System',
+      contact: () => email,
+      theme: () => { toggleTheme(); return 'Theme: ' + root.dataset.theme; }
+    };
+    const commandHistory = [];
+    let historyIndex = 0;
+    let historyDraft = '';
+    terminalInput.addEventListener('keydown', (event) => {
+      if (!['ArrowUp', 'ArrowDown'].includes(event.key)) return;
+      event.preventDefault();
+      if (historyIndex === commandHistory.length) historyDraft = terminalInput.value;
+      historyIndex = Math.max(0, Math.min(commandHistory.length,
+        historyIndex + (event.key === 'ArrowUp' ? -1 : 1)));
+      terminalInput.value = commandHistory[historyIndex] ?? historyDraft;
+      terminalInput.setSelectionRange(terminalInput.value.length, terminalInput.value.length);
+    });
+    document.getElementById('terminal-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const command = terminalInput.value.trim().toLowerCase();
+      terminalInput.value = '';
+      if (!command) return;
+      commandHistory.push(command);
+      if (commandHistory.length > 50) commandHistory.shift();
+      historyIndex = commandHistory.length;
+      historyDraft = '';
+      if (command === 'clear') {
+        terminalLog.replaceChildren();
+        return;
+      }
+      const line = document.createElement('p');
+      line.className = 'terminal-line';
+      const result = Object.hasOwn(terminalCommands, command)
+        ? terminalCommands[command]()
+        : 'Unknown command. Type help for available commands.';
+      line.textContent = '$ ' + command + '\n' + result;
+      terminalLog.appendChild(line);
+      if (terminalLog.children.length > 60) terminalLog.firstElementChild.remove();
+      terminalLog.scrollTop = terminalLog.scrollHeight;
+    });
+
+    // Type "dev" outside a text field to toggle the subtle developer view.
+    let devKeys = '';
+    let devTimer;
+    document.addEventListener('keydown', (event) => {
+      if (event.ctrlKey || event.metaKey || event.altKey || event.isComposing ||
+          event.target.closest('input, textarea, [contenteditable], dialog') || event.key.length !== 1) return;
+      clearTimeout(devTimer);
+      devKeys = (devKeys + event.key.toLowerCase()).slice(-3);
+      devTimer = setTimeout(() => { devKeys = ''; }, 1500);
+      if (devKeys === 'dev') {
+        const enabled = root.dataset.dev !== 'on';
+        root.dataset.dev = enabled ? 'on' : 'off';
+        document.getElementById('dev-indicator').hidden = !enabled;
+        notify('Developer mode ' + (enabled ? 'enabled.' : 'disabled.'));
+        devKeys = '';
+      }
+    });
+
+    // Project filters use the same category labels as the visible project cards.
+    const projectCards = [...document.querySelectorAll('.project-card')];
+    const filterButtons = [...document.querySelectorAll('[data-filter]')];
+    filterButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const filter = button.dataset.filter;
+        let visible = 0;
+        projectCards.forEach((card) => {
+          const show = filter === 'all' || card.dataset.category.split(' ').includes(filter);
+          card.hidden = !show;
+          if (show) visible++;
+        });
+        filterButtons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+        document.getElementById('project-count').textContent =
+          String(visible).padStart(2, '0') + ' / ' + String(projectCards.length).padStart(2, '0');
+      });
+    });
+
+    // A small, fixed set of particles is positioned once. Motion runs in CSS.
+    const particleLayer = document.getElementById('particles');
+    const particles = document.createDocumentFragment();
+    for (let index = 0; index < 14; index++) {
+      const particle = document.createElement('span');
+      particle.className = 'particle';
+      particle.style.setProperty('--x', ((index * 37 + 7) % 100) + '%');
+      particle.style.setProperty('--y', ((index * 23 + 11) % 95) + '%');
+      particle.style.setProperty('--duration', (10 + index % 5 * 2) + 's');
+      particle.style.setProperty('--delay', (-index * 1.3) + 's');
+      particles.appendChild(particle);
+    }
+    particleLayer.appendChild(particles);
+
+    // Pointer effects update at most once per frame and only on fine pointers.
+    const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+    const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+    const spotlight = document.getElementById('spotlight');
+    let pointerFrame = 0;
+    let pointerPosition;
+    let activeCard;
+    let activeButton;
+    let cardBounds;
+    let buttonBounds;
+    function resetPointerTargets() {
+      activeCard?.style.removeProperty('--tilt-x');
+      activeCard?.style.removeProperty('--tilt-y');
+      activeButton?.style.removeProperty('--mag-x');
+      activeButton?.style.removeProperty('--mag-y');
+      activeCard = activeButton = cardBounds = buttonBounds = null;
+    }
+    function paintPointer() {
+      pointerFrame = 0;
+      if (!pointerPosition || document.hidden || motionPreference.matches || !finePointer.matches) return;
+      const { x, y, target } = pointerPosition;
+      const card = target.closest('.project-card');
+      const button = target.closest('.button, .theme-toggle, .shortcut');
+      if (card !== activeCard) {
+        activeCard?.style.removeProperty('--tilt-x');
+        activeCard?.style.removeProperty('--tilt-y');
+        activeCard = card;
+        cardBounds = card?.getBoundingClientRect();
+      }
+      if (button !== activeButton) {
+        activeButton?.style.removeProperty('--mag-x');
+        activeButton?.style.removeProperty('--mag-y');
+        activeButton = button;
+        buttonBounds = button?.getBoundingClientRect();
+      }
+      spotlight.style.transform = 'translate3d(' + (x - 230) + 'px,' + (y - 230) + 'px,0)';
+      if (activeCard && cardBounds) {
+        const dx = (x - cardBounds.left) / cardBounds.width - .5;
+        const dy = (y - cardBounds.top) / cardBounds.height - .5;
+        activeCard.style.setProperty('--tilt-x', (-dy * 8).toFixed(2) + 'deg');
+        activeCard.style.setProperty('--tilt-y', (dx * 8).toFixed(2) + 'deg');
+      }
+      if (activeButton && buttonBounds) {
+        const dx = x - buttonBounds.left - buttonBounds.width / 2;
+        const dy = y - buttonBounds.top - buttonBounds.height / 2;
+        activeButton.style.setProperty('--mag-x', Math.max(-4, Math.min(4, dx * .08)) + 'px');
+        activeButton.style.setProperty('--mag-y', Math.max(-3, Math.min(3, dy * .08)) + 'px');
+      }
+    }
+    document.addEventListener('pointermove', (event) => {
+      if (event.pointerType !== 'mouse' || motionPreference.matches || !finePointer.matches) return;
+      pointerPosition = { x: event.clientX, y: event.clientY, target: event.target };
+      if (!pointerFrame) pointerFrame = requestAnimationFrame(paintPointer);
+    }, { passive: true });
+    function stopPointer() {
+      cancelAnimationFrame(pointerFrame);
+      pointerFrame = 0;
+      pointerPosition = null;
+      resetPointerTargets();
+      spotlight.style.transform = 'translate3d(-600px,-600px,0)';
+    }
+    document.addEventListener('pointerleave', stopPointer);
+    document.addEventListener('visibilitychange', stopPointer);
+    motionPreference.addEventListener('change', stopPointer);
+    finePointer.addEventListener('change', stopPointer);
+    window.addEventListener('scroll', resetPointerTargets, { passive: true });
+    window.addEventListener('resize', resetPointerTargets);
+
+    // Pause project illustrations outside the viewport.
+    if ('IntersectionObserver' in window) {
+      const artObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => entry.target.classList.toggle('in-view', entry.isIntersecting));
+      }, { rootMargin: '80px' });
+      projectCards.forEach((card) => artObserver.observe(card));
+    } else {
+      projectCards.forEach((card) => card.classList.add('in-view'));
+    }
+
+    // Reveal only after an observer is available. Content remains visible without JavaScript.
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('[data-reveal]').forEach((section) => {
+        section.classList.add('reveal-ready');
+        revealObserver.observe(section);
+      });
+    }
+    // Highlight the navigation item for the section currently being viewed.
+    const navLinks = [...document.querySelectorAll('.nav a')];
+    let navigationTarget = location.hash;
+    function updateNavigation() {
+      const marker = window.scrollY + document.querySelector('.site-header').offsetHeight + 32;
+      let current = '';
+      for (const link of navLinks) {
+        const section = document.querySelector(link.getAttribute('href'));
+        if (section.offsetTop <= marker) current = link.getAttribute('href');
+      }
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2 && window.scrollY > 0) {
+        current = '#contact';
+      }
+      // Short pages can reach the scroll limit before a selected section reaches the header.
+      if (navigationTarget) current = navigationTarget;
+      navLinks.forEach((link) => {
+        if (link.getAttribute('href') === current) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    }
+    window.addEventListener('hashchange', () => {
+      navigationTarget = location.hash;
+      updateNavigation();
+    });
+    document.querySelectorAll('a[href^="#"]').forEach((link) => {
+      link.addEventListener('click', () => {
+        navigationTarget = link.getAttribute('href');
+        updateNavigation();
+      });
+    });
+    function releaseNavigationTarget() {
+      navigationTarget = '';
+    }
+    window.addEventListener('wheel', releaseNavigationTarget, { passive: true });
+    window.addEventListener('touchstart', releaseNavigationTarget, { passive: true });
+    window.addEventListener('keydown', (event) => {
+      if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)) {
+        releaseNavigationTarget();
+      }
+    });
+    document.addEventListener('pointerdown', (event) => {
+      if (event.target === document.documentElement) releaseNavigationTarget();
+    });
+    let navFrame = 0;
+    window.addEventListener('scroll', () => {
+      if (!navFrame) navFrame = requestAnimationFrame(() => { updateNavigation(); navFrame = 0; });
+    }, { passive: true });
+    window.addEventListener('resize', updateNavigation);
+    updateNavigation();
+  </script>
+</body>
+</html>
